@@ -23,6 +23,12 @@ def main():
     clock = pygame.time.Clock()
     dt = 0
 
+    # Object groups
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
+    Player.containers = (updatable, drawable)
+
     # Player
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
@@ -35,8 +41,13 @@ def main():
                 return
 
         screen.fill("black")
-        player.update(dt)
-        player.draw(screen)
+
+        # Update/draw stage
+        updatable.update(dt)
+        for game_object in drawable:
+            game_object.draw(screen)
+
+        # Loop finalize
         pygame.display.flip()
         dt = clock.tick(FRAME_RATE) / 1000
 
