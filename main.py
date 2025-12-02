@@ -1,4 +1,5 @@
 import textwrap
+import sys
 
 import pygame
 
@@ -50,6 +51,13 @@ def main():
 
         # Update/draw stage
         updatable.update(dt)
+
+        for asteroid in asteroids:
+            if asteroid.collides_with(player):
+                logger.log_event("player_hit")
+                print("Game over!")
+                sys.exit()
+
         for game_object in drawable:
             game_object.draw(screen)
 
